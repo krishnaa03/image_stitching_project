@@ -88,11 +88,9 @@ def get_canvas_box(boxes):
 def get_warped_images(images, Hs):
     # get bounding boxes
     boxes = [get_bounding_box(image, H) for image, H in zip(images, Hs)]
-    print(boxes)
 
     # get canvas box
     global_tl_corner, global_dim = get_canvas_box(boxes)
-    print(global_tl_corner, global_dim)
 
     # get translation matrices
     T = get_translation_mat(-global_tl_corner[0], -global_tl_corner[1])
